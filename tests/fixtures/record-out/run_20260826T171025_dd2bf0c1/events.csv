@@ -1,0 +1,5 @@
+event_id,mint,status,kol,mention_ts,pump_start_ts,pump_peak_ts,anchor_ts,peak_mult,window_vol_usd,buyer_count,reject_reason,resolve_confidence,resolve_method
+evt_001,3FdYQ5vfBvto8qXV3RCQbk1uvb5cP9yPQFXWV57wko8R,confirmed,@fixture_kol,2026-07-14T18:32:00Z,2026-07-14T18:12:00Z,2026-07-14T19:01:00Z,2026-07-14T18:12:00Z,2.9048,282500.0,3,,1.0,explicit_mint
+evt_002,5EQ1STLFw698twHF2bYBp4fWM6fB3ukFkS21T8icro4z,confirmed,@fixture_kol,2026-07-15T18:32:00Z,2026-07-15T18:12:00Z,2026-07-15T19:01:00Z,2026-07-15T18:12:00Z,2.9048,282500.0,3,,1.0,explicit_mint
+evt_003,E4zFLkhCXTL6DAEPTQ9ezDDc4hxY4yzrTXHhCmpGUv13,confirmed,@fixture_kol,2026-07-16T18:32:00Z,2026-07-16T18:12:00Z,2026-07-16T19:01:00Z,2026-07-16T18:12:00Z,2.9048,282500.0,3,,1.0,explicit_mint
+evt_004,CCf743JRBLaVkUhDB46vYXnyFTDeDTYQAjojWEN8MeT8,confirmed,@fixture_kol,2026-07-17T18:32:00Z,2026-07-17T18:12:00Z,2026-07-17T19:01:00Z,2026-07-17T18:12:00Z,2.9048,282500.0,3,,1.0,explicit_mint

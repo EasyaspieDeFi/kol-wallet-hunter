@@ -1,0 +1,22 @@
+version: 1
+defaults:
+  lookback_hours: 24
+  forward_hours: 168
+events:
+- id: evt_001
+  mint: 3FdYQ5vfBvto8qXV3RCQbk1uvb5cP9yPQFXWV57wko8R
+  mention_ts: '2026-07-14T18:32:00Z'
+  kol: '@fixture_kol'
+- id: evt_002
+  mint: 5EQ1STLFw698twHF2bYBp4fWM6fB3ukFkS21T8icro4z
+  mention_ts: '2026-07-15T18:32:00Z'
+  kol: '@fixture_kol'
+- id: evt_003
+  mint: E4zFLkhCXTL6DAEPTQ9ezDDc4hxY4yzrTXHhCmpGUv13
+  mention_ts: '2026-07-16T18:32:00Z'
+  kol: '@fixture_kol'
+- id: evt_004
+  mint: CCf743JRBLaVkUhDB46vYXnyFTDeDTYQAjojWEN8MeT8
+  mention_ts: '2026-07-17T18:32:00Z'
+  kol: '@fixture_kol'
+

@@ -1,0 +1,336 @@
+# KOL / insider-structure corpus — resolved keyless via DexScreener.
+#
+# EVERY MINT NEEDS YOUR CONFIRMATION BEFORE YOU SPEND A PROVIDER CALL.
+# Ticker collision on Solana is severe; see corpus/REVIEW.md for the
+# candidates and evidence behind each row.
+#
+# pump_ts = earliest DEX pair creation for the mint (the launch). For
+# sniped launches that IS the event anchor. For tokens whose event is a
+# KOL call rather than the launch, replace it with the mention time.
+#
+# visibility: what khunt can actually see on-chain.
+#   market      snipers/buyers on the open market -> fully visible
+#   presale     insiders received then traded     -> partly visible
+#   allocation  insiders were granted, never bought -> little to find
+version: 1
+
+defaults:
+  lookback_hours: 24
+  forward_hours: 168
+  quote_preference: [SOL, USDC]
+
+events:
+  # T1 · allocation · high confidence (23 pairs, $59,909 liq, search-top)
+  - id: evt_1_001_ai16z
+    mint: HeLp6NuQkmYB4pYWo2zYs22mESHXPQYzXbB8n4V98jwC
+    symbol: AI16Z
+    pump_ts: '2024-10-25T17:05:44Z'
+    kol: 'allocation'
+    notes: >-
+      T1 allocation. DAO + Shaw-attached wallets; peak ~$2.5B
+
+  # T1 · presale · high confidence (19 pairs, $16,853,217 liq, search-top)
+  - id: evt_1_002_bome
+    mint: ukHH6c7mMyiWCf1b9pnWe25TSpkDDt3H5pQZgZ74J82
+    symbol: BOME
+    pump_ts: '2024-03-14T07:21:53Z'
+    kol: 'presale'
+    notes: >-
+      T1 presale. Open presale, ~10k SOL raised by Darkfarms; peak ~$1.5B
+
+  # T1 · allocation · high confidence (15 pairs, $1,083,481 liq, search-top)
+  - id: evt_1_003_daddy
+    mint: 4Cnk9EPnW5ixfLZatCPJjDB1PUtcRpVVgTQukm9epump
+    symbol: DADDY
+    pump_ts: '2024-06-09T20:18:19Z'
+    kol: 'allocation'
+    notes: >-
+      T1 allocation. Andrew Tate, self-promoted; peak ~$500M
+
+  # T1 · allocation · medium confidence (4 pairs, $9,589 liq, search-top)
+  - id: evt_1_004_elizaos
+    mint: DuMbhu7mvQvqQHGcnikDgb4XegXJRyhUBfdU22uELiZA
+    symbol: ELIZAOS
+    pump_ts: '2025-11-11T23:25:04Z'
+    kol: 'allocation'
+    notes: >-
+      T1 allocation. ai16z successor ticker; same DAO lineage
+
+  # T1 · allocation · medium confidence (3 pairs, $494,857 liq, search-top)
+  - id: evt_1_005_jailstool
+    mint: AxriehR6Xw3adzHopnvMn7GcpRFcD41ddpiTWMg6pump
+    symbol: JAILSTOOL
+    pump_ts: '2025-02-08T20:43:24Z'
+    kol: 'allocation'
+    notes: >-
+      T1 allocation. Portnoy-attached; peak ~$100M
+
+  # T1 · presale · medium confidence (7 pairs, $6,977 liq, search-top)
+  - id: evt_1_006_libra
+    mint: Bo9jh3wsmcC2AjakLWzNmKJ3SgtZmXEcSaW7L2FAvUsU
+    symbol: LIBRA
+    pump_ts: '2025-02-14T22:02:29Z'
+    kol: 'presale'
+    notes: >-
+      T1 presale. Kelsier/Hayden Davis, ~85% insider-held, single-sided LP; ~$4.5B -> ~0
+
+  # T1 · allocation · high confidence (19 pairs, $14,060,225 liq, search-top)
+  - id: evt_1_007_melania
+    mint: FUAfBo2jgks6gB4Z4LfZkqSZgzNucisEHqnNebaRxM1P
+    symbol: MELANIA
+    pump_ts: '2025-01-19T21:08:29Z'
+    kol: 'allocation'
+    notes: >-
+      T1 allocation. Same launch infra as LIBRA, celeb-fronted; peak ~$2B
+
+  # T1 · allocation · high confidence (12 pairs, $8,943,122 liq, search-top)
+  - id: evt_1_008_mew
+    mint: MEW1gQWJ3nEXg2qgERiKu7FAFj79PHvQVREQUzScPP5
+    symbol: MEW
+    pump_ts: '2024-03-26T05:22:14Z'
+    kol: 'allocation'
+    notes: >-
+      T1 allocation. Allocated launch + airdrop, known team; peak ~$1.2B
+
+  # T1 · allocation · high confidence (9 pairs, $408,622 liq, search-top)
+  - id: evt_1_009_mother
+    mint: 3S8qX1MsMqRbiwKg2cQyx7nis1oHMgaCuc9c4VfvVdPN
+    symbol: MOTHER
+    pump_ts: '2024-05-28T21:04:36Z'
+    kol: 'allocation'
+    notes: >-
+      T1 allocation. Iggy Azalea, celeb launch; peak ~$250M
+
+  # T1 · allocation · high confidence (13 pairs, $4,514,079 liq, search-top)
+  - id: evt_1_010_pengu
+    mint: 2zMMhcVQEXDtdE6vsFS7S7D5oUodfJHE8vd1gnBouauv
+    symbol: PENGU
+    pump_ts: '2024-12-17T12:46:04Z'
+    kol: 'allocation'
+    notes: >-
+      T1 allocation. Corporate token, treasury + team allocation; peak ~$3B
+
+  # T1 · allocation · high confidence (19 pairs, $23,185,030 liq, search-top)
+  - id: evt_1_011_pump
+    mint: pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn
+    symbol: PUMP
+    pump_ts: '2025-07-14T16:54:11Z'
+    kol: 'allocation'
+    notes: >-
+      T1 allocation. Pump.fun ICO, team/insider tranches; ~$5B FDV
+
+  # T1 · presale · high confidence (13 pairs, $18,006,171 liq, verified-override)
+  - id: evt_1_012_slerf
+    mint: 7BgBvyjrZX1YKz4oh9mjb8ZScatkkwb8DzFx7LoiVkM3
+    symbol: SLERF
+    pump_ts: '2024-03-18T07:30:25Z'
+    kol: 'presale'
+    notes: >-
+      T1 presale. Presale; dev burned the LP by mistake; peak ~$700M
+
+  # T1 · allocation · high confidence (11 pairs, $25,389,107 liq, search-top)
+  - id: evt_1_013_trump
+    mint: 6p6xgHyF7AeE6TZkSmFsko444wqoP15icUSqi2jfGiPN
+    symbol: TRUMP
+    pump_ts: '2025-01-18T02:01:33Z'
+    kol: 'allocation'
+    notes: >-
+      T1 allocation. 80% locked to CIC Digital/Fight Fight Fight; peak ~$15B
+
+  # T1 · allocation · high confidence (20 pairs, $1,525,053 liq, search-top)
+  - id: evt_1_014_vine
+    mint: 6AJcP7wuLwmRYLBNbi825wgguaPsWzPBEHcHndpRpump
+    symbol: VINE
+    pump_ts: '2025-01-23T00:22:43Z'
+    kol: 'allocation'
+    notes: >-
+      T1 allocation. Rus Yusupov (Vine co-founder); peak ~$500M
+
+  # T2 · market · high confidence (11 pairs, $2,566,697 liq, search-top)
+  - id: evt_2_015_alch
+    mint: HNg5PYJmtqcmzXrv6S9zP1CDKk5BgDuyFBxbvNApump
+    symbol: ALCH
+    pump_ts: '2024-11-27T17:56:51Z'
+    kol: 'market'
+    notes: >-
+      T2 market. Alchemist AI, early cluster
+
+  # T2 · market · medium confidence (6 pairs, $1,684,235 liq, search-top)
+  - id: evt_2_016_griffain
+    mint: KENJSUYLASHUMfHyy5o4Hp2FdNqZg1AsUPhfH2kYvEP
+    symbol: GRIFFAIN
+    pump_ts: '2024-11-03T00:26:53Z'
+    kol: 'market'
+    notes: >-
+      T2 market. AI wave, tight launch distribution
+
+  # T2 · market · medium confidence (5 pairs, $27,279 liq, search-top)
+  - id: evt_2_017_launchcoin
+    mint: Ey59PH7Z4BFU4HjyKnyMdWt5GGN76KazTAwQihoUXRnk
+    symbol: LAUNCHCOIN
+    pump_ts: '2025-01-24T03:39:52Z'
+    kol: 'market'
+    notes: >-
+      T2 market. Believe launchpad, insider-heavy
+
+  # T2 · market · medium confidence (3 pairs, $115,088 liq, search-top)
+  - id: evt_2_018_memesai
+    mint: 39qibQxVzemuZTEvjSB7NePhw9WyyHdQCqP8xmBMpump
+    symbol: MEMESAI
+    pump_ts: '2024-10-13T22:11:29Z'
+    kol: 'market'
+    notes: >-
+      T2 market. KOL round
+
+  # T2 · market · high confidence (18 pairs, $434,935 liq, search-top)
+  - id: evt_2_019_retardio
+    mint: 6ogzHhzdrQr9Pgv6hZ2MNze7UrzBMAFyBBWUYp1Fhitx
+    symbol: RETARDIO
+    pump_ts: '2024-02-01T22:08:06Z'
+    kol: 'market'
+    notes: >-
+      T2 market. Openly a cabal coin - Retardio Cousins NFT holders
+
+  # T2 · market · medium confidence (3 pairs, $134,571 liq, search-top)
+  - id: evt_2_020_snai
+    mint: Hjw6bEcHtbHGpQr8onG3izfJY5DJiWdt7uk2BfdSpump
+    symbol: SNAI
+    pump_ts: '2024-12-20T19:10:15Z'
+    kol: 'market'
+    notes: >-
+      T2 market. KOL-coordinated
+
+  # T2 · market · high confidence (17 pairs, $3,375,935 liq, search-top)
+  - id: evt_2_021_troll
+    mint: 5UUH9RTDiSpq6HKS6bp4NdU9PNJpXRXuiw6ShBTBhgH2
+    symbol: TROLL
+    pump_ts: '2025-04-20T18:30:26Z'
+    kol: 'market'
+    notes: >-
+      T2 market. Concentrated early cluster, coordinated push
+
+  # T2 · market · high confidence (21 pairs, $2,426,518 liq, search-top)
+  - id: evt_2_022_useless
+    mint: Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk
+    symbol: USELESS
+    pump_ts: '2025-05-10T14:23:16Z'
+    kol: 'market'
+    notes: >-
+      T2 market. 2025, coordinated CT push, tight early holder set
+
+  # T3 · market · high confidence (9 pairs, $1,518,225 liq, search-top)
+  - id: evt_3_023_act
+    mint: GJAFwWjJ3vnTsrQVabjBVK2TYB1YtRCQXRDfDgUnpump
+    symbol: ACT
+    pump_ts: '2024-10-19T11:36:39Z'
+    kol: 'market'
+    notes: >-
+      T3 market. Sniper cluster + exchange-listing timing
+
+  # T3 · market · medium confidence (7 pairs, $394,218 liq, search-top)
+  - id: evt_3_024_billy
+    mint: 3B5wuUrMEi5yATD7on46hKfej3pfmd7t1RKgrsN3pump
+    symbol: BILLY
+    pump_ts: '2024-06-17T01:39:22Z'
+    kol: 'market'
+    notes: >-
+      T3 market. Sniped launch
+
+  # T3 · market · high confidence (21 pairs, $1,511,548 liq, search-top)
+  - id: evt_3_025_chillguy
+    mint: Df6yfrKC8kZE3KNkrHERKzAetSxbrWeniQfyJY4Jpump
+    symbol: CHILLGUY
+    pump_ts: '2024-11-15T20:08:22Z'
+    kol: 'market'
+    notes: >-
+      T3 market. Dev sold; heavy sniping
+
+  # T3 · market · high confidence (30 pairs, $11,721,774 liq, verified-override)
+  - id: evt_3_026_fartcoin
+    mint: 9BB6NFEcjBCtnNLFko2FqVQBq8HHM13kCyYcdQbgpump
+    symbol: FARTCOIN
+    pump_ts: '2024-10-18T06:09:47Z'
+    kol: 'market'
+    notes: >-
+      T3 market. Bundled at launch, then organic
+
+  # T3 · market · high confidence (17 pairs, $1,553,125 liq, search-top)
+  - id: evt_3_027_fwog
+    mint: A8C3xuqscfmyLrte3VmTqrAq8kgMASius9AFNANwpump
+    symbol: FWOG
+    pump_ts: '2024-07-30T01:34:17Z'
+    kol: 'market'
+    notes: >-
+      T3 market. Sniped launch
+
+  # T3 · market · medium confidence (6 pairs, $1,950,034 liq, search-top)
+  - id: evt_3_028_giga
+    mint: 63LfDmNb3MQ8mw9MtZ2To9bEA2M71kZUUGq5tiJxcqj9
+    symbol: GIGA
+    pump_ts: '2024-01-04T21:19:46Z'
+    kol: 'market'
+    notes: >-
+      T3 market. Early cluster
+
+  # T3 · market · high confidence (11 pairs, $1,523,566 liq, search-top)
+  - id: evt_3_029_goat
+    mint: CzLSujWBLFsSjncfkh59rUFqvafWcY5tzedWJSuypump
+    symbol: GOAT
+    pump_ts: '2024-10-10T21:19:04Z'
+    kol: 'market'
+    notes: >-
+      T3 market. First big pump.fun sniper case study
+
+  # T3 · market · high confidence (10 pairs, $422,362 liq, search-top)
+  - id: evt_3_030_michi
+    mint: 5mbK36SZ7J19An8jFochhQS4of8g6BwUjbeCSxBSoWdp
+    symbol: MICHI
+    pump_ts: '2024-04-08T04:44:43Z'
+    kol: 'market'
+    notes: >-
+      T3 market. Sniped launch
+
+  # T3 · market · high confidence (16 pairs, $2,739,779 liq, search-top)
+  - id: evt_3_031_moodeng
+    mint: ED5nyyWEzpPPiWimP8vYm7sD7TD3LAt3Q3gRTWHzPJBY
+    symbol: MOODENG
+    pump_ts: '2024-09-10T18:53:07Z'
+    kol: 'market'
+    notes: >-
+      T3 market. Early wallet cluster took a large share
+
+  # T3 · market · high confidence (30 pairs, $3,435,220 liq, verified-override)
+  - id: evt_3_032_pnut
+    mint: 2qEHjDLDLbuBgRYvsxhc5D6uDWAivNFZGan56P1tpump
+    symbol: PNUT
+    pump_ts: '2024-10-31T15:06:46Z'
+    kol: 'market'
+    notes: >-
+      T3 market. Fast Binance listing; clustered early wallets
+
+  # T3 · market · high confidence (20 pairs, $3,977,894 liq, search-top)
+  - id: evt_3_033_popcat
+    mint: 7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr
+    symbol: POPCAT
+    pump_ts: '2023-12-12T21:04:04Z'
+    kol: 'market'
+    notes: >-
+      T3 market. Early cluster, later organic
+
+  # T3 · market · high confidence (30 pairs, $6,190,648 liq, verified-override)
+  - id: evt_3_034_wif
+    mint: EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm
+    symbol: WIF
+    pump_ts: '2023-11-20T19:54:30Z'
+    kol: 'market'
+    notes: >-
+      T3 market. Heavy launch-block accumulation by a small cluster
+
+  # T3 · market · high confidence (20 pairs, $3,474,100 liq, search-top)
+  - id: evt_3_035_zerebro
+    mint: 8x5VqbHA8D7NkD52uNuS5nnt3PwA8pLD34ymskeSo2Wn
+    symbol: ZEREBRO
+    pump_ts: '2024-10-28T19:08:27Z'
+    kol: 'market'
+    notes: >-
+      T3 market. Concentrated early holders

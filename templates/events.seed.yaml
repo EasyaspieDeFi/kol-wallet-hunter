@@ -1,0 +1,40 @@
+# Seed template for a real KOL-pump corpus.
+#
+# Validate offline before spending an API call:
+#   uv run khunt events validate templates/events.seed.yaml
+#
+# Then import (this one DOES contact providers to resolve + detect):
+#   uv run khunt --cache-mode live events import my-events.yaml
+#
+# Schema and rules: docs/event-seed-schema.md
+version: 1
+
+defaults:
+  lookback_hours: 24     # how far before the anchor to scan for buyers
+  forward_hours: 168     # how far after, for exits
+  quote_preference: [SOL, USDC]
+
+events:
+  # Preferred shape: mint is explicit, so no resolution ambiguity exists.
+  - id: evt_0001
+    mint: So11111111111111111111111111111111111111112
+    mention_ts: '2026-07-14T18:32:00Z'   # the 'Z' is required, not decorative
+    kol: '@example_kol'
+    notes: replace with a real pump; this is the wrapped-SOL mint as a placeholder
+
+  # Acceptable: no mint, resolved from symbol + mention time. Ambiguous
+  # resolutions are held for human confirmation, never auto-accepted.
+  - id: evt_0002
+    symbol: MOON
+    resolvable_from: https://x.com/example_kol/status/1234567890
+    mention_ts: '2026-07-15T09:04:00Z'
+    kol: '@example_kol'
+
+  # An explicit non-UTC offset is fine — it is unambiguous. A bare
+  # '2026-07-16T22:11:30' is rejected, because that is how a tweet timestamp
+  # read in local time silently shifts every lead time in the study.
+  - id: evt_0003
+    mint: EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v
+    mention_ts: '2026-07-16T22:11:30-04:00'
+    pump_ts: '2026-07-16T22:19:00Z'
+    kol: '@other_kol'

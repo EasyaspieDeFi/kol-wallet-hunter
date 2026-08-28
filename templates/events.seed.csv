@@ -1,0 +1,4 @@
+id,mint,symbol,resolvable_from,mention_ts,kol,pump_ts,notes
+evt_0001,So11111111111111111111111111111111111111112,,,2026-07-14T18:32:00Z,@example_kol,,"mint known; leave symbol blank. Replace with a real pump mint."
+evt_0002,,MOON,https://x.com/example_kol/status/1234567890,2026-07-15T09:04:00Z,@example_kol,,"no mint: resolution by symbol+time, held for confirm if ambiguous"
+evt_0003,EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v,,,2026-07-16T22:11:30-04:00,@other_kol,2026-07-16T22:19:00Z,"explicit -04:00 offset is fine; a bare local time is not"

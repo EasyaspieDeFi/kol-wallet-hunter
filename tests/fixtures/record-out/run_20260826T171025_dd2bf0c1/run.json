@@ -1,0 +1,53 @@
+{
+  "cache": {
+    "by_provider": {},
+    "hits": 0,
+    "misses": 22,
+    "writes": 22
+  },
+  "cache_mode": "record",
+  "config_hash": "d2eb7becd8280bbc",
+  "cost_usd": 0.0,
+  "events": {
+    "confirmed": 4,
+    "supplied": 4
+  },
+  "network_calls": 22,
+  "providers": {
+    "candle_source": [
+      "birdeye",
+      "bitquery",
+      "allium"
+    ],
+    "funding_source": [
+      "helius",
+      "allium"
+    ],
+    "pair_source": [
+      "dexscreener",
+      "bitquery",
+      "solanatracker"
+    ],
+    "token_resolver": [
+      "dexscreener",
+      "birdeye",
+      "allium"
+    ],
+    "trade_source": [
+      "bitquery",
+      "solanatracker",
+      "helius"
+    ],
+    "wallet_history": [
+      "allium",
+      "helius"
+    ]
+  },
+  "run_id": "run_20260826T171025_dd2bf0c1",
+  "started_at": "2026-08-26T17:10:25Z",
+  "wallets": {
+    "excluded": 0,
+    "ranked": 3
+  },
+  "warnings": []
+}

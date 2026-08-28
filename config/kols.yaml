@@ -1,0 +1,7 @@
+# Phase 4 input. Handle -> tier. Tier is provenance/weighting metadata only;
+# it does not gate anything in v1.
+version: 1
+kols: []
+# - handle: "@example_handle"
+#   tier: "a"        # a | b | c
+#   notes: "seed entry - replace with the real watchlist"

@@ -1,0 +1,95 @@
+# All tunables live here. Nothing in the code hardcodes a threshold.
+version: 1
+
+resolve:
+  min_confidence: 0.75          # below this -> status 'ambiguous', held for human confirm
+  max_alternatives: 5
+  weights: { liquidity: 0.45, volume: 0.35, recency: 0.20 }
+
+candles:
+  interval: "1m"
+  pre_hours: 6                  # fetch window starts anchor - pre_hours
+  post_hours: 24
+  max_synthetic_ratio: 0.30     # >30% forward-filled candles -> reject event
+
+detect:
+  vol_mult: 5.0                 # volume spike = K * rolling median
+  vol_window_min: 60
+  max_window_min: 60            # W: pump must complete inside this
+  min_window_vol_usd: 10000.0
+  min_multiple: 2.0             # >= 2x to count as a pump
+  min_sustain_min: 3            # peak must hold >= this many minutes (kills wicks)
+  sustain_frac: 0.70            # "holding" = >= 70% of peak
+  base_lookback_min: 30         # walk start back to local min in this window
+  min_liquidity_usd: 5000.0
+
+buyers:
+  lookback_hours: 24
+  forward_hours: 168
+  min_buy_usd: 50.0             # dust floor
+  shortlist_per_event: 500      # exits+enrichment only run on this many
+  infra_share_threshold: 0.20   # counterparty in >20% of a pair's swaps -> infrastructure
+
+score:
+  min_events: 3                 # wallet must appear in >= N confirmed events
+  alpha: 20.0                   # shrinkage strength
+  prior: 0.02                   # population base rate for "buy preceded a pump"
+  lead_cap_s: 3600              # earliness normalisation cap
+  size_cap_usd: 10000.0
+  support_saturation: 10
+  halflife_days: 45
+  weights:
+    precision: 0.28
+    earliness_pump: 0.16
+    earliness_mention: 0.10
+    roi: 0.14
+    consistency: 0.10
+    capture: 0.08
+    size: 0.04
+    support: 0.06
+    recency: 0.04
+
+classify:
+  block_sniper_slots: 2
+  subsecond_s: 1.0
+  uniform_size_cv: 0.05
+  high_freq_tokens_per_day: 50.0
+  fresh_wallet_hours: 24
+  narrow_token_count: 15
+  narrow_precision: 0.80
+  pre_public_vol_usd: 5000.0
+  cluster_min_size: 3
+
+simulate:
+  detect_lag_s: 30
+  exec_lag_s: 15
+  size_usd: 500.0
+  slippage_bps: 100.0
+  impact_k: 0.5                 # impact_bps = k * (size/liquidity) * 10000
+  dex_fee: 0.0025
+  tx_fee_usd: 0.02
+  priority_fee_usd: 0.50
+  take_profit: 1.00             # +100%
+  stop_loss: -0.50              # -50%
+  time_stop_h: 24
+  lag_sweep_s: [5, 15, 45, 120]
+  min_lag_survival: 0.30        # below -> flag not_copyable
+
+cluster:
+  same_funder_window_h: 6
+  cooccur_min_events: 3
+  cooccur_median_dt_s: 30
+
+providers:
+  # capability -> ordered failover chain. First available (key present) wins.
+  token_resolver: [dexscreener, birdeye, allium]
+  pair_source: [dexscreener, bitquery, solanatracker]
+  candle_source: [birdeye, bitquery, allium]
+  trade_source: [bitquery, solanatracker, helius]
+  wallet_history: [allium, helius]
+  funding_source: [helius, allium]
+
+limits:
+  max_cost_usd: 25.0
+  http_timeout_s: 30.0
+  max_retries: 3

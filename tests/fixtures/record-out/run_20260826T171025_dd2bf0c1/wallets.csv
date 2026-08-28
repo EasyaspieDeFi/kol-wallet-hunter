@@ -1,0 +1,4 @@
+rank,wallet,score,wallet_class,cluster_id,cluster_size,n_events,base_rate_denom,precision_raw,precision_shrunk,median_lead_pump_s,median_lead_mention_s,median_roi,roi_iqr,capture_ratio,copy_pnl_usd,copy_win_rate,copy_max_dd,lag_survival,not_copyable,event_ids
+1,ERJkpZHNNQKgaDoPgBLsBGLpafPHLHoi1BuXNX6L2p6L,0.544754,alpha_candidate,ERJkpZHNNQKgaDoPgBLsBGLpafPHLHoi1BuXNX6L2p6L,1,4,16,0.25,0.122222,1500,2700,1.76,0.0,0.910121,1987.92,1.0,0.0,1.0,False,evt_001|evt_002|evt_003|evt_004
+2,AfaZy8bZ5iTdKAjJyWb4C6sfjSbxuugoidT2x6MaVHrF,0.500256,alpha_candidate,AfaZy8bZ5iTdKAjJyWb4C6sfjSbxuugoidT2x6MaVHrF,1,4,16,0.25,0.122222,1200,2400,1.76,0.0,0.910121,1987.92,1.0,0.0,1.0,False,evt_001|evt_002|evt_003|evt_004
+3,f9jSMUcMRn15fr3zeqAEcSsNYrm6XH6jnWSrLvHJw2Q,0.454992,alpha_candidate,f9jSMUcMRn15fr3zeqAEcSsNYrm6XH6jnWSrLvHJw2Q,1,4,16,0.25,0.122222,900,2100,1.76,0.0,0.910121,1987.92,1.0,0.0,1.0,False,evt_001|evt_002|evt_003|evt_004

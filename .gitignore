@@ -1,0 +1,19 @@
+# Never commit a live DB, a report, or anything secret-shaped.
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+!tests/fixtures/**/*.sqlite
+reports/
+.secrets/
+*.env
+!*.env.example
+.probe/
+
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+dist/
+build/
+*.egg-info/
