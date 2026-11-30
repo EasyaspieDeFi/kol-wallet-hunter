@@ -6,15 +6,14 @@ import { khuntApiPlugin } from './server/apiPlugin'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const projectRoot = path.resolve(__dirname, '..')
+const tailnetHost = process.env.KHUNT_TAILNET_HOST?.trim()
 
-// Default dev server binds to localhost. For the operator's tailnet launchpad, run
-// `npm run dev:tailnet`, which overrides host/port to 0.0.0.0:4200 while
-// keeping the same read-only /api/* surface (see server/apiPlugin.ts).
+// The Tailnet hostname is set by the deployment. Both modes listen on loopback.
 export default defineConfig({
   plugins: [react(), khuntApiPlugin(projectRoot)],
   server: {
     host: '127.0.0.1',
     port: 5173,
-    allowedHosts: ['private-host.example.invalid'],
+    allowedHosts: tailnetHost ? [tailnetHost] : [],
   },
 })

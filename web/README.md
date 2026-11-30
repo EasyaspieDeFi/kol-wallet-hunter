@@ -20,11 +20,11 @@ server binds to localhost only.
 
 ### Tailscale / iOS access
 
-To make the dashboard reachable from the operator's iPad/phone over Tailscale, run:
+Run the dashboard on the host that serves it through Tailscale. Set the hostname used by the private proxy.
 
 ```bash
-cd /home/example-user/dev/kol-wallet-hunter/web
-npm run dev:tailnet
+cd web
+KHUNT_TAILNET_HOST=private-host.example.invalid npm run dev:tailnet
 ```
 
 Then open the Home Dashboard tile, or visit:
@@ -33,9 +33,7 @@ Then open the Home Dashboard tile, or visit:
 http://private-host.example.invalid:4200
 ```
 
-This still serves the same local dashboard/API. It binds to all interfaces only
-so tailnet devices can reach it; it does not add deployment, auth, trading,
-signing, outbound alerts, or secret-value display.
+The dashboard listens on 127.0.0.1:4200. Configure your private Tailscale proxy to forward to that port.
 
 No provider API keys are required — the dashboard renders the committed
 fixture run at `tests/fixtures/record-out/run_20260826T171025_dd2bf0c1/` out
